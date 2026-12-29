@@ -1,0 +1,27 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Transport.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transport.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Demand.substitutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.gs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Eight.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residual.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jobs.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jobs.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jobs.noAssignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixForm.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixForm.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixForm.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixForm.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixForm.oneSided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatrixForm.compareSchedules' depends on axioms: [propext, Classical.choice, Quot.sound]
+32 masks, 8 supports, 16 overlap patterns, Ingleton sums 15 and 16
+Exchange obligations: 131072 ordered basis pairs: 4225
+Assignment optima / 40: [124, 124, 124, 124, 124, 76, 76, 156, 156, 156]
+Signed errors / 40: [4, 4, 4, 4, 4, -4, -4, -4, -4, -4]
+exit=0

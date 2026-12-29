@@ -1,0 +1,447 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\dem}{\mathcal D}
+\title{A price-level proof of the endowed assignment separation}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ostrovsky and Paes Leme answered Hatfield and Milgrom's question
+negatively: not every gross substitutes valuation is an endowed assignment
+valuation. We give another proof. We rearrange price levels of five
+optimal assignment duals, separately for each worker and job. The resulting
+Ingleton inequality separates the V\'amos rank even though it passes the
+strong exchangeability test used in the earlier proof. The obstruction
+uses ten observations. On these observations the minimum uniform
+error is exactly $1/10$: the lower bound allows one-sided errors and
+arbitrary endowments, while an ordinary eight-job assignment attains it.
+Lean checks both bounds and the demand condition at all real prices.
+\end{abstract}
+
+\section{The question and the test}
+Immediately after Theorem 14, Hatfield and Milgrom \cite[p.~927, \S IV]{HM}
+write: \textquotedblleft Indeed, the question of whether all substitutes
+valuations are endowed assignment valuations is an open one.\textquotedblright{}
+Ostrovsky and Paes Leme \cite[p.~856, Theorem 1]{OPL} settled the
+question. We prove the negative answer by comparing values across
+menus, rather than pairings within a demand correspondence.
+
+For a finite set $E$ of doctors write $p(X)=\sum_{i\in X}p_i$ and let
+$\dem_v(p)$ be all maximizers of $v(X)-p(X)$ over $X\subseteq E$.
+We use gross substitutes (GS) in the following form: for all $p\le q$
+in $\R^E$ and every $X\in\dem_v(p)$ there is $Y\in\dem_v(q)$ with
+$\{i\in X:p_i=q_i\}\subseteq Y$. No tie-breaking is imposed.
+
+This gives the submodularity of indirect profit used in the proof of
+\cite[Theorem 14]{HM}. Compare ordered price vectors agreeing at $i$
+and raise their $i$th prices in tandem. Away from finitely many
+breakpoints, the slope of indirect profit is minus the common demand
+indicator at $i$ among optimizers. GS makes the slope at the higher
+vector weakly smaller. Integrating gives decreasing differences;
+telescoping over coordinates gives lattice submodularity.
+
+Given finite jobs $J$, a finite endowment $T$ disjoint from $E$, and real
+productivities $w$, let $M(X)$ be the maximum of
+\[
+ \sum_{d\in E\cup T,\,j\in J} w_{dj}m_{dj},\quad
+ m_{dj}\in\{0,1\},\quad
+ \sum_j m_{dj}\le {\bf1}_{d\in X\cup T},\qquad
+ \sum_d m_{dj}\le1 .
+\]
+We follow the incremental-output description in \cite[pp.~926--927]{HM}
+and Definitions 2--3 of \cite{OPL}: in (13) of \cite{HM} the printed
+objective does not display both summation indices. All available
+doctors, including incumbents, compete for the same jobs. A job may
+stand vacant and a doctor may go unmatched. An endowed assignment valuation (EAV)
+is $M(X)-M(\varnothing)$. We allow any common subtraction $c$ instead.
+In fact, a label in $E$ may activate several distinct worker rows at once;
+a permanently available row has no label. This relaxation is only on
+the representation side.
+
+Write concatenation for union. For subsets $A,B,C,D$ of $E$, possibly overlapping, put
+\[
+ L=(AB,AC,AD,BC,BD),\qquad R=(A,B,CD,ABC,ABD).
+\]
+\begin{theorem}\label{main}
+Every such $g=M-c$ satisfies
+\begin{equation}\label{ing}
+                 \sum_{i=1}^5 g(L_i)\ \ge\ \sum_{i=1}^5 g(R_i).
+\end{equation}
+Let $E$ consist of four disjoint pairs $A,B,C,D$. Set
+$\cH=\{AB,AC,AD,BC,BD\}$ and
+\[
+ r(X)=\begin{cases}3& X\in\cH,\\
+             \min(4,|X|)&\text{otherwise.}\end{cases}
+\]
+Then $r$ is normalized, nondecreasing and GS, but not EAV.
+In fact if $g(L_i)\le r(L_i)+\epsilon$ and
+$g(R_i)\ge r(R_i)-\epsilon$ for each $i$, then $10\epsilon\ge1$.
+Equality is attainable on these ten observations with no endowment,
+no repeated labels and $c=0$.
+\end{theorem}
+The two sides for $r$, the V\'amos rank, are $15$ and $16$; the
+error bound follows from $16-5\epsilon\le15+5\epsilon$.
+We first prove the inequality and show how to attain the bound.
+We then verify GS and compare the two separation arguments.
+
+\section{Moving five systems of prices}
+For available workers $U$, a certificate consists of one $x_d\le0$
+per $d\in U$ and one $y_j\ge0$ per job, with
+\begin{equation}\label{prices}
+ x_d+w_{dj}\le y_j,\qquad
+ \text{bill}=\sum_{j\in J}y_j-\sum_{d\in U}x_d .
+\end{equation}
+Here $x$ is the negative of the worker rent. Summing over a matching
+bounds its value by the bill.
+
+\begin{lemma}\label{cert}
+Some certificate has bill equal to the optimal binary assignment value.
+\end{lemma}
+\begin{proof}
+Use a root $o$, arcs $o\to d$ and $j\to o$ of capacity one, and arcs
+$d\to j$ with no upper bound, for $d\in U$. Only the last arcs carry
+rewards $w_{dj}$. Nonnegative integral circulations are exactly assignments:
+balance makes the boundary flows the row and column sums, so each
+interior entry is zero or one.
+
+Fix an optimal circulation. Permit the forward direction of an arc if
+one unit can be added, and the backward direction if one can be removed,
+negating its reward in the latter case. Every closed trail of distinct
+directed residual arcs has nonpositive reward: augmenting by one along
+it preserves balance and capacities. Opposite traversals cancel.
+
+Let $P(v)$ be the largest reward of a residual trail ending at $v$,
+starting anywhere, including the empty trail. For an allowed direction
+$u\to v$ of reward $a$, we have $P(u)+a\le P(v)$. Append it to a best
+trail to $u$ if unused. Otherwise the part after its earlier use,
+followed by this direction, is a closed trail. Dropping that part and
+the appended direction leaves a prefix ending at $v$ worth at least
+$P(u)+a$.
+
+Normalize $P(o)=0$ by translation. All interior forward directions
+are allowed, so $P(d)+w_{dj}\le P(j)$, with equality on used arcs.
+On a used worker boundary arc the reverse direction gives $P(d)\le0$;
+on an unused one $P(d)\ge0$. Likewise $P(j)\ge0$ on used jobs and
+$P(j)\le0$ on vacant ones. Set
+$x_d=\min(0,P(d))$ and $y_j=\max(0,P(j))$. Clipping preserves every
+inequality, leaves matched endpoints unchanged and makes unused
+terms zero. Summing the equalities gives the claimed bill.
+\end{proof}
+
+\begin{lemma}[Partial columns]\label{lift}
+Let $I$ be finite and $F:2^I\to2^I$ preserve inclusion and cardinality.
+Given a real column $z$ on $S\subseteq I$, there is a column $z'$ on
+$F(S)$ with
+\[
+ \{i\in F(S):z'_i\ge t\}=F(\{i\in S:z_i\ge t\})\qquad(t\in\R).
+\]
+It preserves the multiset of entries. If $S\subseteq T$ and $z_i+a\le b_i$
+on $S$ for a column $b$ on $T$, then $z'_i+a\le b'_i$ on $F(S)$.
+\end{lemma}
+\begin{proof}
+Process distinct input values in decreasing order. At level $t$ give
+value $t$ to indices newly entering the image of the upper set.
+These images are nested, start from the empty set and end at $F(S)$.
+Their size increments count exact multiplicities, even with ties.
+For the last statement the input upper set at $t$ for $z$ is contained
+in that at $t+a$ for $b$. Apply $F$ and take $t=z'_i$.
+\end{proof}
+
+Write subsets of $12345$ as strings. Fix the empty and full sets;
+use this table on the rest:
+\[
+\begin{array}{c|l|c|c}
+ |S|&\text{exceptional inputs}&\text{respective images}&
+                  \text{default image}\\ \hline
+ 1&3,\ 5&5,\ 5&4\\
+ 2&24,\ 35&34,\ 35&45\\
+ 3&123,\ 145&145,\ 245&345\\
+ 4& S\supseteq145&2345&1345
+\end{array}
+\]
+Sizes are unchanged. For monotonicity, the exceptional pairs contain
+only singletons mapping to $4$ or only those mapping to $5$, respectively.
+The exceptional triples contain no exceptional pair.
+A four-set cannot contain both exceptional triples, and its image
+includes $345$ and the extra symbol of any exceptional triple it contains.
+
+\begin{proof}[Proof of \eqref{ing}]
+Take tight certificates for the five rows of $L$. A worker appears
+on rows offering its label; endowed workers and jobs appear on every row.
+The supports of the four blocks change as follows:
+\[
+\begin{array}{c|rrrr}
+ &A&B&C&D\\ \hline
+ L&123&145&24&35\\
+ F(L\text{ supports})&145&245&34&35\\
+ R&145&245&34&35
+\end{array}
+\]
+Apply Lemma~\ref{lift} to each worker and job column separately.
+A missing worker coordinate is \emph{not} a zero rent: it imposes
+no inequality there. Since $F(I)=I$, the lemma with $a=w_{dj}$
+preserves every required inequality on the new support.
+Signs and the total bill are unchanged at this stage.
+
+For a label in several blocks the input support is the union of the
+corresponding entries in the first row of the table. Its required output
+support is the union of their images, hence a subset of the image of
+the union. This includes the empty union. Discard the surplus worker
+coordinates: constraints disappear and nonnegative rents are removed
+from the bill. Thus the sum of optima on $R$ is at most the sum of bills
+on $L$. Both sums lose $5c$ upon normalization.
+\end{proof}
+
+\begin{corollary}\label{infinite}
+Allow arbitrary job and worker sets and define $M(X)$ by the supremum
+over finite assignments, assumed finite on the ten bundles. The same
+inequality and error bound hold, without attainment.
+\end{corollary}
+\begin{proof}
+For $\delta>0$ take one finite assignment within $\delta$ of the
+supremum for each right bundle. Restrict to the union of their endpoints,
+retaining all edges between those endpoints and the original labels.
+This single finite market loses at most $\delta$ per right bundle and
+cannot increase a left optimum. Apply \eqref{ing} and let $\delta$
+decrease to zero. This does not subtract infinite baseline values.
+\end{proof}
+
+\section{An assignment attaining the bound}
+Write the two doctors in each block $X$ as $X_1,X_2$. Split eight
+jobs into two departments of four. Use units of $1/40$ and give
+all cross-department edges weight zero. The two diagonal matrices
+are identical: for $s=1,2$ take $Z=C,D$, respectively, and use
+\[
+\begin{array}{c|rrrr}
+ &1&2&3&4\\ \hline
+ A_s&38&24&8&8\\
+ B_s&38&24&8&8\\
+ Z_1&39&0&0&0\\
+ Z_2&0&39&0&0
+\end{array}
+\]
+Zero-weight assignments may be dropped. On the ten menus the last
+two doctors of each department are either both present or both absent.
+Without them, $k=0,1,2$ available generalists produce $0,38,62$,
+respectively, by taking the $k$ best jobs. With both specialists,
+give each the corresponding first or second job and use the last
+two for the generalists. This yields $78+8k$ and is optimal:
+job prices $(39,39,0,0)$, generalist rents $8$ and specialist rents
+zero certify the same bill. Thus
+\[
+\begin{array}{c|r|r|r}
+ \text{menus}&40M&40r&40(M-r)\\ \hline
+ AB&62+62&120&4\\
+ AC,AD,BC,BD&86+38&120&4\\
+ A,B&38+38&80&-4\\
+ CD&78+78&160&-4\\
+ ABC,ABD&94+62&160&-4
+\end{array}
+\]
+Since $M(\varnothing)=0$, this is an ordinary assignment valuation.
+It attains the lower bound for both the directed errors in
+Theorem~\ref{main} and the maximum absolute error on the ten menus.
+This last qualification matters: on $A\cup\{B_1\}$ the same matrix
+gives $(62+38)/40=5/2$ instead of $3$.
+
+\section{Demand for the eight doctors}
+Every one-item increment of $r$ is zero or one. A zero increment stays
+zero on supersets: the only case to check for $i\notin Y$, $X\subsetneq Y$
+and $r(X)<4$ is $|X|=3$, $Xi\in\cH$, writing $Xi=X\cup\{i\}$.
+Then $Y$ cannot be another member of $\cH$, since distinct holes meet
+in at most two elements. Thus $r(Y)=4$. These properties give
+monotonicity and submodularity, and $r(\varnothing)=0$.
+
+\begin{lemma}\label{ex}
+For $i\in X\setminus Y$ one may move $i$ to $Y$, possibly moving
+a single $j\in Y\setminus X$ back to $X$, without decreasing the sum
+of the two ranks.
+\end{lemma}
+\begin{proof}
+Put $U=X-i$. If moving $i$ alone fails then $r(Ui)=r(U)+1$ and
+$r(Yi)=r(Y)$. Choose a smallest $C\subseteq Y$ with $r(Ci)=r(C)$.
+Some $j\in C$ raises rank on $U$: otherwise adding $C$ to $U$ changes
+nothing, and $i$ adds nothing there either, contradicting monotonicity
+from $Ui$. In particular $j\notin X$ and $r(Uj)=r(X)$.
+By minimality, $i$ raises rank on $C-j$, so
+\[
+ r((C-j)i)\ge r(C)=r(Ci).
+\]
+Consequently $j$ adds nothing to $(C-j)i$ and hence nothing to
+$(Y-j)i$. The latter set therefore has rank $r(Yi)=r(Y)$.
+\end{proof}
+
+\begin{proof}[Proof of GS in Theorem~\ref{main}]
+For $p\le q$ and $X\in\dem_r(p)$ choose a $q$-optimizer $Y$ maximizing
+$|X\cap Y|$. If $i\in X\setminus Y$ is unchanged in price, use
+Lemma~\ref{ex}. The total price of the bundles at $p,q$ changes by
+$q_i-p_i=0$, plus $p_j-q_j\le0$ if there is a return.
+Total surplus cannot fall, and neither individual surplus can rise.
+Thus the new second bundle is optimal and has greater overlap with $X$,
+a contradiction. This proves simultaneous retention for every old optimum.
+\end{proof}
+
+\section{Why the two separation tests differ}
+Ostrovsky and Paes Leme \cite[Definition 4 and Lemmas 1--3]{OPL}
+compare two inclusion-minimal demanded bundles at a common price.
+They trace alternating paths between optimal assignments to pair up
+the two differences so every paired swap keeps both bundles demanded.
+They then use the six-edge $K_4$ rank example credited there to
+M\"uller, Vohra and de Vries, for which no such pairing exists.
+For instance, at zero prices the two spanning trees
+$\{12,23,34\}$ and $\{13,14,24\}$ are minimal optimizers (here $ij$
+is an edge). Removing $12$ from the first tree requires inserting $13$
+or $14$ to reconnect it; adding $12$ to the second requires deleting
+$14$ or $24$ to break the cycle. Only $14$ works in both directions.
+The same holds for $34$ by reversing the vertex order. A bijection is
+therefore impossible.
+
+Here the residual trails certify \emph{one} assignment at a time;
+the comparison uses five availability sets, no common demand price,
+and a linear inequality of values rather than a forbidden pairing.
+
+\begin{proposition}\label{se}
+The valuation $r$ passes the strong exchangeability test of \cite{OPL}
+at every real price vector.
+\end{proposition}
+\begin{proof}
+Call a set independent if its rank equals its size, and call a
+four-element independent set a basis. Subsets of independent sets are
+independent by the unit increment bound. Any set below full rank admits
+a rank-increasing addition, since otherwise all additions together
+would do nothing. We verify the single-swap pairing for bases directly;
+even strong base-orderability of this matroid is known \cite[p.~398]{BS}.
+
+For bases $U,V$ put $k=|U\setminus V|$. In the $k$-by-$k$ array
+of possible swaps, mark a cell red if $U-i+j$ is a hole and blue if
+$V-j+i$ is a hole. Each color is a partial matching, since two holes
+cannot have three common elements. The unmarked graph for $k=4$
+has minimum degree at least two, which implies Hall's condition
+(three rows already reach all columns). For $k=3$ every vertex has
+a neighbor. A Hall obstruction would require a marked two-by-two
+rectangle. Its two red cells are opposite, as are its two blue cells.
+The red holes intersect in the two elements of $U$ left after removing
+the rectangle's two row elements. The blue holes intersect in the
+analogous two elements of $V$. Each intersection is a whole block,
+and both contain the unique common element of $U,V$. This forces the
+same block into both bases, impossible. For $k=2$ opposite cells
+exchange the two resulting sets, so have the same admissibility.
+At least one cell is admissible: apply Lemma~\ref{ex}, noting that
+a transfer alone would leave one set of size three and neither rank
+can exceed four. The cases $k\le1$ are immediate.
+
+Now let $N=\{i:p_i<0\}$ and $P=\{i:0\le p_i<1\}$. Every minimal
+optimizer contains $N$ and no item priced at least one. Each selected
+item outside $N$ must cost one rank unit to delete, even at zero price,
+by minimality. Thus for such a bundle $N\cup S$, $S\subseteq P$,
+all members of $S$ raise rank in any order after $N$. No unselected
+member of $P$ can raise rank there, or adding it would strictly improve
+surplus. Consequently $r(N\cup S)=r(N\cup P)$.
+
+Choose a common independent subset $H$ spanning $N$ by retaining only
+rank increases. Replacing $N$ by $H$ preserves ranks after any additions,
+since the omitted items remain redundant. For two minimal optimizers,
+$H\cup S_1$ and $H\cup S_2$ are therefore independent and both span
+$N\cup P$. Extend them to bases by the same additions: each has the
+same rank as $N\cup P$ after adjoining any common set, by persistence
+of zero increments. Apply the pairing just proved. Swaps involve only
+the two differences of the $S_i$. Each swapped set before the common
+extension is still independent, so restoring $N$ leaves the original
+bundle ranks unchanged. The two price changes cancel and optimality
+forces each swapped bundle to remain optimal.
+\end{proof}
+
+Conversely, the graphic rank of $K_4$ obeys \eqref{ing}. Indeed it is
+the dimension of the span of oriented edge differences
+$e_u-e_v$ (a forest is independent by leaf removal, and paths span
+their endpoint differences). For subspaces denoted by the block names,
+put $H=A\cap B$. The intersection $(A+C)\cap(B+C)$ contains $H+C$,
+and similarly for $D$. By the dimension formula the left minus right
+of \eqref{ing} is at least
+\[
+ \dim H-\dim(H\cap C)-\dim(H\cap D)+\dim(C\cap D)\ \ge\ 0 .
+\]
+Thus neither witness can simply replace the other in these tests.
+
+\paragraph{Related mechanisms.}
+The Boolean part has a close antecedent. On the four block variables
+the rank of the union indexed by $S$ is precisely
+$1+|S|+\theta_{CD}(S)$, where $\theta_{CD}$ is $-1$ at the empty
+and full sets, $1$ at $CD$, and zero elsewhere.
+This is the separator of \v Zivn\'y, Cohen and Jeavons
+\cite[Definition 3.9 and Figure 3 of the preprint]{ZCJ}, up to a
+constant and a modular term. Read their columns as $C,D,A,B$: their inputs in order are
+$AC,BC,BD,AD,AB$, and their outputs are precisely $R$. Thus we
+use the same ten-term test, not a new Boolean separator. Cardinality preservation and
+monotonicity imply Hamming nonexpansion by applying monotonicity to
+intersections. We claim no novelty for this Boolean mechanism or
+the Ingleton violation. The block function itself is not our GS example:
+at the empty set the pair $CD$ and singleton $A$ uniquely maximize
+the three pair-plus-singleton sums, contrary to the local test in
+\cite[n.~13]{HM}. Here the partial real-column lift connects the test to a matching
+optimum, and expanding to eight individual items supplies the GS
+witness. Neither step is a consequence of treating a block as a doctor.
+The broader construction question starting from weighted matroid
+ranks was answered negatively by Husi\'c et al.~\cite{HLSV}; our
+example is itself a rank and cannot separate that broader class.
+
+\section{Verification and limits}
+\begingroup\raggedright
+The module \texttt{Key.lean} uses Lean 4.36.0 and Mathlib
+v4.36.0. \texttt{MatrixForm.allowed} imposes binary entries, unit row
+and column bounds, and zero sums on unavailable rows.
+\texttt{MatrixForm.balance} tests flow conservation against arbitrary
+real node functions and recovers each row and column by indicators.
+\texttt{Residual.support} and \texttt{Jobs.tight} prove the price
+certificate without assuming LP duality. \texttt{Transport.transport}
+handles partial supports. \texttt{Eight.gs} proves the demand assertion;
+\texttt{MatrixForm.separation} and \texttt{MatrixForm.oneSided}
+exclude exact matrices and give the ten-observation bound.
+The latter compares actual matrix maxima, not hypothetical dual prices.
+\texttt{MatrixForm.compareSchedules} allows any output supports
+contained in the transported supports. \texttt{Sharp.attained} checks
+the displayed matrix, including the empty menu. Its integer certificates
+give explicit assignments and covering prices; \texttt{Sharp.bound}
+sums the covers against an arbitrary feasible matrix.\par\endgroup
+
+The infinite supremum argument, the overlapping-block reduction
+to supports, the indirect-profit observation and the comparison of
+tests including Proposition~\ref{se} are on paper.
+An independent regression checks the map, the ten values, all
+individual exchange obligations and the basis pairings, and recomputes
+the assignment optima by dynamic programming over occupied jobs.
+It does not sample prices to infer GS. We do not determine the best
+uniform fit on the entire power set or characterize EAV by \eqref{ing}.
+
+\begin{thebibliography}{9}
+\bibitem{BS} J.~E. Bonin and T.~J. Savitsky.
+\href{https://arxiv.org/abs/1507.05521}{An infinite family of excluded minors for strong base-orderability}.
+\emph{Linear Algebra Appl.} 488 (2016), 396--429.
+\bibitem{HM} J.~W. Hatfield and P.~R. Milgrom.
+\href{https://doi.org/10.1257/0002828054825466}{Matching with Contracts}.
+\emph{American Economic Review} 95(4) (2005), 913--935.
+\bibitem{HLSV} E. Husi\'c, G. Loho, B. Smith and L.~A. V\'egh.
+\href{https://theoretics.episciences.org/14792/pdf}{On complete classes of valuated matroids}.
+\emph{TheoretiCS} 3 (2024), Article 24, 1--67.
+\bibitem{OPL} M. Ostrovsky and R. Paes Leme.
+\href{https://doi.org/10.3982/TE1840}{Gross substitutes and endowed assignment valuations}.
+\emph{Theoretical Economics} 10 (2015), 853--865.
+\bibitem{ZCJ} S. \v Zivn\'y, D.~A. Cohen and P.~G. Jeavons.
+\href{https://arxiv.org/abs/0811.1885}{The expressive power of binary submodular functions}.
+\emph{Discrete Applied Mathematics} 157 (2009), 3347--3358.
+\end{thebibliography}
+\end{document}
