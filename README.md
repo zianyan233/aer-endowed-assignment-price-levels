@@ -1,5 +1,7 @@
 # A price-level proof of the endowed assignment separation
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25751432)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 [Hatfield and Milgrom, §IV, p. 927, after Theorem 14](https://cramton.umd.edu/market-design-papers/hatfield-milgrom-matching-with-contracts.pdf#page=15). Another proof of the known negative answer of [Ostrovsky and Paes Leme, Theorem 1](https://doi.org/10.3982/TE1840), not a first solution. Five assignment price systems yield an Ingleton inequality violated by the eight-item Vámos rank. The minimum maximum absolute error on the ten displayed bundles is exactly 1/10, not a claim about the full power set. Lean checks finite matrices, demand at all real prices and both bounds. Infinite-market suprema and comparison with strong exchangeability are on paper.

@@ -32,5 +32,7 @@
       "url": "https://doi.org/10.46298/theoretics.24.24"
     }
   ],
-  "scope": "[Hatfield and Milgrom, §IV, p. 927, after Theorem 14](https://cramton.umd.edu/market-design-papers/hatfield-milgrom-matching-with-contracts.pdf#page=15). Another proof of the known negative answer of [Ostrovsky and Paes Leme, Theorem 1](https://doi.org/10.3982/TE1840), not a first solution. Five assignment price systems yield an Ingleton inequality violated by the eight-item Vámos rank. The minimum maximum absolute error on the ten displayed bundles is exactly 1/10, not a claim about the full power set. Lean checks finite matrices, demand at all real prices and both bounds. Infinite-market suprema and comparison with strong exchangeability are on paper."
+  "scope": "[Hatfield and Milgrom, §IV, p. 927, after Theorem 14](https://cramton.umd.edu/market-design-papers/hatfield-milgrom-matching-with-contracts.pdf#page=15). Another proof of the known negative answer of [Ostrovsky and Paes Leme, Theorem 1](https://doi.org/10.3982/TE1840), not a first solution. Five assignment price systems yield an Ingleton inequality violated by the eight-item Vámos rank. The minimum maximum absolute error on the ten displayed bundles is exactly 1/10, not a claim about the full power set. Lean checks finite matrices, demand at all real prices and both bounds. Infinite-market suprema and comparison with strong exchangeability are on paper.",
+  "doi": "10.5281/zenodo.25751432",
+  "zenodoDoi": "10.5281/zenodo.25751432"
 }
